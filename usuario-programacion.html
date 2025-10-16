@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #login, #contenido {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        input {
+            display: block;
+            width: 90%;
+            margin: 10px auto;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="submit"] {
+            background-color: #0078d7;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #005fa3;
+        }
+
+        #mensaje {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <h2>Iniciar sesión</h2>
+        <form id="formLogin">
+            <input type="text" id="usr" placeholder="Usuario" required>
+            <input type="password" id="pwd" placeholder="Contraseña" required>
+            <input type="submit" value="Ingresar">
+        </form>
+        <div id="mensaje"></div>
+    </div>
+
+    <div id="contenido" style="display:none;">
+        <h2>¡Bienvenido!</h2>
+        <p>Hola, has iniciado sesión correctamente 🎉</p>
+        <button id="cerrarSesion">Cerrar sesión</button>
+    </div>
+
+    <script>
+        const usuarioValido = "bruno";
+        const contrasenaValida = "123";
+
+        const formLogin = document.getElementById("formLogin");
+        const login = document.getElementById("login");
+        const contenido = document.getElementById("contenido");
+        const mensaje = document.getElementById("mensaje");
+        const cerrarSesion = document.getElementById("cerrarSesion");
+
+        formLogin.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const usr = document.getElementById("usr").value.trim();
+            const pwd = document.getElementById("pwd").value.trim();
+
+            if (usr === usuarioValido && pwd === contrasenaValida) {
+                login.style.display = "none";
+                contenido.style.display = "block";
+                mensaje.textContent = "";
+            } else {
+                mensaje.textContent = "Usuario o contraseña incorrectos.";
+            }
+        });
+
+        cerrarSesion.addEventListener("click", function() {
+            contenido.style.display = "none";
+            login.style.display = "block";
+            formLogin.reset();
+        });
+    </script>
+
+</body>
+</html>
